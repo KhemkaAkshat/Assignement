@@ -9,9 +9,37 @@ const taskRoutes = require("./routes/taskRoutes");
 const PORT = process.env.PORT || 5000;
 const app = express();
 
-const allowedOrigin = process.env.FRONTEND_ORIGIN || "*";
+const configuredOrigins = (process.env.FRONTEND_ORIGIN || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
-app.use(cors({ origin: allowedOrigin }));
+const isLocalWebOrigin = (origin) => {
+  try {
+    const { hostname, protocol } = new URL(origin);
+    return protocol === "http:" && ["localhost", "127.0.0.1"].includes(hostname);
+  } catch {
+    return false;
+  }
+};
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (
+        !origin ||
+        configuredOrigins.length === 0 ||
+        configuredOrigins.includes(origin) ||
+        isLocalWebOrigin(origin)
+      ) {
+        callback(null, true);
+        return;
+      }
+
+      callback(new Error("Not allowed by CORS"));
+    }
+  })
+);
 app.use(express.json());
 
 app.get("/api/health", (req, res) => {

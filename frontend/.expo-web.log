@@ -1,0 +1,28 @@
+
+> frontend@1.0.0 web
+> expo start --web --clear
+
+
+React Native / Expo is supported as a PRO feature of [33mConsole Ninja[39m [36mhttps://console-ninja.com/pro[39m.
+
+env: load .env
+env: export EXPO_PUBLIC_API_URL
+Starting project at D:\Assignement\frontend
+Starting Metro Bundler
+
+warning: Bundler cache is empty, rebuilding (this may take a minute)
+Waiting on http://localhost:8081
+Logs for your project will appear below.
+Web Bundled 12602ms node_modules\expo-router\entry.js (2635 modules)
+Web Bundled 1088ms node_modules\expo-router\entry.js (1 module)
+Web Bundled 142ms node_modules\expo-router\entry.js (1 module)
+Web  LOG  Running application "main" with appParams:
+ {"hydrate": undefined, "rootTag": "#root"} 
+Development-level warnings: ON.
+Performance optimizations: OFF.
+Web Bundled 78ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams:
+ {"hydrate": undefined, "rootTag": "#root"} 
+Development-level warnings: ON.
+Performance optimizations: OFF.
